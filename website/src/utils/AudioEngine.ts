@@ -1,4 +1,4 @@
-import { Howler } from 'howler';
+import { Howler, Howl } from 'howler';
 import type { EffectSettings } from '../types/music';
 
 /**
@@ -33,7 +33,7 @@ export class AudioEngine {
             if (!this.audioContext) {
                 console.warn('Howler context not found, attempting to resume...');
                 // Force Howler to initialize context if it hasn't
-                new (window as any).Howl({ src: ['data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'] });
+                new Howl({ src: ['data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'] });
                 this.audioContext = Howler.ctx;
             }
 

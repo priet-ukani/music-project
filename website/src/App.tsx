@@ -58,7 +58,6 @@ function App() {
   }, []);
 
   // Log when selectedRegion changes
-  console.log('Current selectedRegion:', selectedRegion?.name || 'null');
 
   // Calculate matched regions and artists based on advanced filters
   const { matchedRegions, matchedArtistCount } = useMemo(() => {
@@ -186,23 +185,23 @@ function App() {
   }, [advancedFilters]);
 
   const handleRegionSelect = (regionId: string | null) => {
-    console.log('handleRegionSelect called with:', regionId);
+
     if (regionId) {
       const region = musicalRegions.find((r) => r.id === regionId);
-      console.log('Found region:', region);
+
       if (region) {
-        console.log('Setting selectedRegion to:', region.name);
+
         setSelectedRegion(region);
       }
     } else {
-      console.log('Clearing selectedRegion');
+
       setSelectedRegion(null);
     }
   };
 
   const handleCloseModal = () => {
-    console.log('handleCloseModal called');
-    console.trace('Close modal stack trace');
+
+
     setSelectedRegion(null);
     setCurrentAudio(null);
   };
