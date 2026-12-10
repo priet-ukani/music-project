@@ -169,6 +169,8 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;
 };
 
+// The context hook is intentionally colocated with its provider for discoverability.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAudio = (): AudioContextType => {
   const context = useContext(AudioContext);
   if (!context) {
